@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>QR Generator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #5e03c7, #11373b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 350px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    button {
+      padding: 10px;
+      width: 100%;
+      background: #6a11cb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    img {
+      margin-top: 15px;
+      width: 180px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>QR Generator 🔥</h2>
+
+    <form action="/generate" method="POST">
+
+      <select name="type" id="type" onchange="changeFields()">
+        <option value="url">URL</option>
+        <option value="text">Text</option>
+        <option value="email">Email</option>
+        <option value="phone">Phone</option>
+        <option value="wifi">WiFi</option>
+      </select>
+
+      <input type="text" name="input" id="inputField" placeholder="Enter URL or Text">
+
+      <div id="emailFields" style="display:none;">
+        <input type="email" name="email" placeholder="Email">
+        <input type="text" name="subject" placeholder="Subject">
+        <input type="text" name="message" placeholder="Message">
+      </div>
+
+      <div id="phoneField" style="display:none;">
+        <input type="text" name="phone" placeholder="Phone Number">
+      </div>
+
+      <div id="wifiFields" style="display:none;">
+        <input type="text" name="ssid" placeholder="WiFi Name">
+        <input type="text" name="password" placeholder="Password">
+      </div>
+
+      <button type="submit">Generate QR</button>
+    </form>
+
+    <% if (qrCode) { %>
+    <img src="data:image/png;base64,<%= qrCode %>" />
+    <% } %>
+  </div>
+
+  <script>
+    function changeFields() {
+      const type = document.getElementById("type").value;
+
+      document.getElementById("inputField").style.display = "none";
+      document.getElementById("emailFields").style.display = "none";
+      document.getElementById("phoneField").style.display = "none";
+      document.getElementById("wifiFields").style.display = "none";
+
+      if (type === "url" || type === "text") {
+        document.getElementById("inputField").style.display = "block";
+      } else if (type === "email") {
+        document.getElementById("emailFields").style.display = "block";
+      } else if (type === "phone") {
+        document.getElementById("phoneField").style.display = "block";
+      } else if (type === "wifi") {
+        document.getElementById("wifiFields").style.display = "block";
+      }
+    }
+
+    // default load
+    changeFields();
+  </script>
+
+</body>
+
+</html>
